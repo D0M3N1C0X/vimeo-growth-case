@@ -1,0 +1,2 @@
+scenario,draws,p_npv_positive,npv_p5,npv_median,npv_p95,npv_mean
+"Uplift at plan, the other six drivers uncertain",2000,0.868,-682958,1.73632e+06,5.19833e+06,1.93778e+06

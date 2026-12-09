@@ -35,7 +35,7 @@ jobs:
           mkdir -p site
           cp report/index.html site/index.html
           cp -r report/figures site/figures
-          cp deliverables/vimeo_upgrade_case.xlsx site/
+          cp deliverables/vimeo_upgrade_case.xlsx deliverables/brief.pdf site/
           mkdir -p site/model
           cp web/index.html web/model.js web/inputs.json site/model/
 

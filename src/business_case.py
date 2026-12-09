@@ -17,10 +17,17 @@ import analysis
 import config as C
 
 
+def eligible_accounts(bet: dict | None = None, base: dict | None = None) -> float:
+    """Self-Serve accounts with team-level signals: the population the bet and the test work on."""
+    b = C.BET if bet is None else bet
+    base = analysis.baseline() if base is None else base
+    return base["self_serve_subscribers"] * b["eligible_share"]
+
+
 def model(bet: dict | None = None, base: dict | None = None) -> dict:
     b = C.BET if bet is None else bet
     base = analysis.baseline() if base is None else base
-    eligible = base["self_serve_subscribers"] * b["eligible_share"]
+    eligible = eligible_accounts(b, base)
     upgrades = eligible * b["uplift"]                       # per year, a new cohort each year
     acv = base["enterprise_arpu"] * b["entry_acv_share"]
     lost = base["self_serve_arpu"] if b["cannibalised_self_serve"] else 0.0
