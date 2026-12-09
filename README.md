@@ -119,6 +119,25 @@ Every function in `src/` declares what it returns, CI lints the code and measure
 
 </details>
 
+<!-- portfolio-map:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
+## Part of one system
+
+<a href="https://d0m3n1c0x.github.io/map/#map-vimeo-growth-case"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://d0m3n1c0x.github.io/map/img/vimeo-growth-case-dark.svg">
+  <img alt="Map of the portfolio with vimeo-growth-case highlighted: takes from excel-twin; gives to nothing, it is where the chain ends." src="https://d0m3n1c0x.github.io/map/img/vimeo-growth-case-light.svg" width="100%">
+</picture></a>
+
+**On its own:** Outside-in business analysis of Vimeo from SEC filings: revenue drivers, a business case and the A/B test that would decide it.
+**In the system:** The same method outside HR: a live Excel model reconciled with Python through excel-twin.
+
+| | |
+|---|---|
+| **Takes from** | [excel-twin](https://github.com/D0M3N1C0X/excel-twin) (the check that every Excel figure matches Python) |
+| **Gives to** | the reader: it is where the chain ends |
+
+[See the whole map →](https://d0m3n1c0x.github.io/map/) · every arrow checked against the code
+<!-- portfolio-map:end -->
+
 ## About
 
 Built by **Domenico Perroni**: HR advisory for the Italian market, people analytics and business analysis, based in Kraków.
@@ -126,12 +145,5 @@ Built by **Domenico Perroni**: HR advisory for the Italian market, people analyt
 The published pages count visits with [GoatCounter](https://www.goatcounter.com): no cookies, no personal data.
 I build with an AI coding assistant; the question, the method and the checks are mine.
 [GitHub profile](https://github.com/D0M3N1C0X) · [LinkedIn](https://www.linkedin.com/in/domenico-perroni)
-
-**More from the same portfolio**
-
-- [workforce-cost-model](https://github.com/D0M3N1C0X/workforce-cost-model) — a driver-based people-cost model with budget variance and scenarios, Excel reconciled with pandas
-- [where-pay-transparency-bites](https://github.com/D0M3N1C0X/where-pay-transparency-bites) — Eurostat data for 27 countries in R: a published statistic that understates what it measures
-- [controlli-cedolini](https://github.com/D0M3N1C0X/controlli-cedolini) — fourteen pre-release checks on Italian payslips, in Python, a live-formula sheet and a browser tool, measured on injected errors and random perturbations
-- [pay-transparency-readiness-kit](https://github.com/D0M3N1C0X/pay-transparency-readiness-kit) — the EU Pay Transparency Directive run end to end for a four-country employer
 
 MIT licensed.
