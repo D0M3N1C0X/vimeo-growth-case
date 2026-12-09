@@ -10,6 +10,7 @@ import business_case
 import charts
 import config as C
 import experiment
+import robustness
 
 FIG = C.REPORT / "figures"
 
@@ -102,8 +103,9 @@ def figures(f: dict) -> None:
         "Share of 200 simulated tests ending in each decision, by true uplift"))
 
 
-def write(a, bc, ex, oc) -> dict:
+def write(a, bc, ex, oc, rb: dict | None = None) -> dict:
     f = facts(a, bc, ex, oc)
+    rb = robustness.run() if rb is None else rb
     figures(f)
     mod, d, ch, sim, s = f["mod"], f["d"], f["ch"], f["sim"], f["sens"]
     y = mod["years"]
@@ -276,7 +278,39 @@ def write(a, bc, ex, oc) -> dict:
         f"{usd_m(-op['value_of_test'] / 1e6, 2)}. The test also has a price in errors: at "
         f"{pct(t.iloc[1].uplift, 1)} a year, below break-even, it still says *Scale* in {pct(t.iloc[1].p_scale)} of runs.")
     add("")
-    add("## 6. What I would want to know first")
+    add("## 6. How much the case depends on its assumptions")
+    add("")
+    j, br = rb["joint"].iloc[0], rb["bar"].iloc[0]
+    add(f"The sensitivity table moves one driver at a time. Drawn all at once, the six drivers other than the uplift each "
+        f"from its range, {int(j.draws):,} times, with the uplift held at plan, **the bet pays in {pct(j.p_npv_positive)} of "
+        f"draws**: median value {usd_m(j.npv_median / 1e6)}, nine draws in ten between {usd_m(j.npv_p5 / 1e6)} and "
+        f"{usd_m(j.npv_p95 / 1e6)}. The uplift is left out on purpose: it is what the test measures, and section 5 "
+        "gives it explicit priors instead.")
+    add("")
+    add(f"The bar moves with them. The break-even uplift has a median of {pct(br.breakeven_median, 2)} (nine in ten between "
+        f"{pct(br.breakeven_p5, 2)} and {pct(br.breakeven_p95, 2)}), against {pct(f['be'], 2)} in the base case, and sits above "
+        f"the 1% plan in {pct(br.share_above_plan)} of draws.")
+    add("")
+    add(f"**The test is the fragile part.** The {int(ch['window_days'])}-day one-sided design can see the break-even in "
+        f"{pct(br.share_180_day_test_feasible)} of draws. Where it cannot, the bar is lower than in the base case "
+        f"{pct(br.share_of_infeasible_with_bar_below_base)} of the time: the economics are better, so the effect to detect "
+        "is smaller and needs more accounts than exist. A bet that pays easily is the hardest to prove. The design is "
+        "therefore chosen from the assumptions, not fixed: read the organic upgrade rate and the eligible base from "
+        "Vimeo's data first, then size the test again.")
+    add("")
+    sb = rb["shifted_bar"]
+    add(table(["Driver", "At", "Value", "Break-even uplift", "First design in section 4 that sees it"],
+              [[r.driver.replace("_", " "), r.case, f"{r.value:g}", pct(r.breakeven, 2), r.first_feasible_design]
+               for r in sb.itertuples(index=False)], "llrrl"))
+    add("")
+    hz = rb["horizon"].set_index(["years", "discount_rate"])
+    add(f"*One driver at a time, everything else at base. The horizon matters more than the discount rate: over five "
+        f"years at 10% the bet is worth {usd_m(hz.loc[(5, 0.10), 'npv_at_plan'] / 1e6)} and pays above "
+        f"{pct(hz.loc[(5, 0.10), 'breakeven'], 2)}; at 8% or 12% over three years the value moves only between "
+        f"{usd_m(hz.loc[(3, 0.12), 'npv_at_plan'] / 1e6)} and {usd_m(hz.loc[(3, 0.08), 'npv_at_plan'] / 1e6)}. "
+        "Three years is the conservative reading.*")
+    add("")
+    add("## 7. What I would want to know first")
     add("")
     add("- **The organic upgrade rate** from Self-Serve to Enterprise, by plan and team size: it sets the sample size.")
     add("- **Which signals predict an upgrade** in past data (seats, sign-on attempts, bandwidth, company domains): they define "

@@ -121,7 +121,32 @@ A test costs money and half a year, so it is not free insurance. Put a belief on
 
 **The answer depends on the belief, and that is the point.** If the average expectation sits below break-even (sceptical prior, mean 0.65%), launching blind loses $0.25M in expectation and the test is worth $0.57M. If it sits well above (optimistic, mean 0.93%), the test costs more than it saves and launching is better by $0.12M. The test also has a price in errors: at 0.4% a year, below break-even, it still says *Scale* in 14% of runs.
 
-## 6. What I would want to know first
+## 6. How much the case depends on its assumptions
+
+The sensitivity table moves one driver at a time. Drawn all at once, the six drivers other than the uplift each from its range, 2,000 times, with the uplift held at plan, **the bet pays in 87% of draws**: median value $1.7M, nine draws in ten between −$0.7M and $5.2M. The uplift is left out on purpose: it is what the test measures, and section 5 gives it explicit priors instead.
+
+The bar moves with them. The break-even uplift has a median of 0.76% (nine in ten between 0.52% and 1.12%), against 0.68% in the base case, and sits above the 1% plan in 13% of draws.
+
+**The test is the fragile part.** The 180-day one-sided design can see the break-even in 78% of draws. Where it cannot, the bar is lower than in the base case 84% of the time: the economics are better, so the effect to detect is smaller and needs more accounts than exist. A bet that pays easily is the hardest to prove. The design is therefore chosen from the assumptions, not fixed: read the organic upgrade rate and the eligible base from Vimeo's data first, then size the test again.
+
+| Driver | At | Value | Break-even uplift | First design in section 4 that sees it |
+|---|---|---:|---:|---|
+| eligible share | low | 0.01 | 0.73% | none of the four |
+| eligible share | high | 0.04 | 0.66% | 180 days, one-sided |
+| entry acv share | low | 0.3 | 1.15% | 90 days, two-sided |
+| entry acv share | high | 0.7 | 0.48% | none of the four |
+| retention | low | 0.75 | 0.78% | 180 days, one-sided |
+| retention | high | 1.05 | 0.60% | none of the four |
+| upgrades per ae | low | 20 | 1.07% | 90 days, one-sided |
+| upgrades per ae | high | 60 | 0.55% | none of the four |
+| outreach cost | low | 15 | 0.56% | none of the four |
+| outreach cost | high | 60 | 0.92% | 180 days, one-sided |
+| gross margin | low | 0.7 | 0.76% | 180 days, one-sided |
+| gross margin | high | 0.82 | 0.65% | none of the four |
+
+*One driver at a time, everything else at base. The horizon matters more than the discount rate: over five years at 10% the bet is worth $8.9M and pays above 0.44%; at 8% or 12% over three years the value moves only between $2.1M and $2.4M. Three years is the conservative reading.*
+
+## 7. What I would want to know first
 
 - **The organic upgrade rate** from Self-Serve to Enterprise, by plan and team size: it sets the sample size.
 - **Which signals predict an upgrade** in past data (seats, sign-on attempts, bandwidth, company domains): they define who is eligible.

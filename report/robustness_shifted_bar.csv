@@ -1,0 +1,13 @@
+driver,case,value,breakeven,first_feasible_design
+eligible_share,low,0.01,0.00733925,none of the four
+eligible_share,high,0.04,0.00655369,"180 days, one-sided"
+entry_acv_share,low,0.3,0.0115008,"90 days, two-sided"
+entry_acv_share,high,0.7,0.00484269,none of the four
+retention,low,0.75,0.00784791,"180 days, one-sided"
+retention,high,1.05,0.0059677,none of the four
+upgrades_per_ae,low,20,0.0106836,"90 days, one-sided"
+upgrades_per_ae,high,60,0.00552619,none of the four
+outreach_cost,low,15,0.00560366,none of the four
+outreach_cost,high,60,0.00923931,"180 days, one-sided"
+gross_margin,low,0.7,0.00759446,"180 days, one-sided"
+gross_margin,high,0.82,0.00648308,none of the four

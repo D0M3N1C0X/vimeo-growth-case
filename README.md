@@ -6,7 +6,8 @@
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/"><b>Try the interactive model</b></a> ·
   <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/">Read the memo</a> ·
-  <a href="https://github.com/D0M3N1C0X/vimeo-growth-case/raw/main/deliverables/vimeo_upgrade_case.xlsx">Excel model</a>
+  <a href="https://github.com/D0M3N1C0X/vimeo-growth-case/raw/main/deliverables/vimeo_upgrade_case.xlsx">Excel model</a> ·
+  <a href="deliverables/brief.pdf">One-page brief (PDF)</a>
 </p>
 
 <p align="center">
@@ -55,6 +56,7 @@ change, with the sample sizes the test designs would need. Its JavaScript is che
 | **Execute** | Is the best bet worth it? A three-year **business case** with fixed sales capacity, its **break-even uplift** in closed form, and a sensitivity table. | [memo §3](report/memo.md), `src/business_case.py`, sheets *Business case* and *Sensitivity* |
 | **Decide** | Is the test even worth running? Each option's expected value under a sceptical and an optimistic prior: the test is worth $0.57M if you doubt the bet, and not worth its cost if you already believe it. | [memo §5](report/memo.md), sheet *Value of test* |
 | **Optimise** | How would we know? **Sample sizes** for four test designs against the accounts available, a **decision rule** with its error rates over 200 simulated tests, and a readout sheet to paste real counts into. | [memo §4](report/memo.md), `src/experiment.py`, sheets *Test design* and *Test readout* |
+| **Stress-test** | What if several assumptions are wrong at once? The six drivers other than the uplift drawn together 2,000 times: at plan the bet pays in **87% of draws**, and the test that decides it can still see the break-even in **78%**. Where it cannot, the economics are usually better, not worse. | [memo §6](report/memo.md), `src/robustness.py` |
 
 ## Built to be checked
 
@@ -69,7 +71,20 @@ change, with the sample sizes the test designs would need. Its JavaScript is che
   formula in Excel and a numerical search in Python, and the two must agree.
 - **Three engines, one answer.** The interactive model's JavaScript is checked against Python on 1,200 values
   from 40 random scenarios in CI, including sample sizes to the unit: it uses the same inverse-normal algorithm.
+- **The shortcut is tested too.** The robustness checks read the break-even off a straight line, which is exact
+  only because the sales team is hired to plan; a test checks the line against the full model on three sets of
+  assumptions before 2,000 draws rely on it.
 - **The tests caught real mistakes**, including a leap-year quarter that leaked into the residual of the bridge.
+
+## For the team that would run it
+
+- **[Methodology](docs/methodology.md)**: every formula in pipeline order, with the function that computes it.
+- **[Playbook](docs/playbook.md)**: from this memo to a decision in about seven months: who does what, which
+  assumption each measurement replaces, how to run the test and what usually goes wrong.
+- **[Templates](templates/)**: the data request, the pre-registration signed before assignment, and the readout
+  and decision record. They fit any subscription business with a self-serve and a sales-led tier.
+- **[One-page brief](deliverables/brief.pdf)**: the decision for the meeting, built from the memo's own figures.
+- **[Changelog](CHANGELOG.md)** and **[security policy](SECURITY.md)**.
 
 ## Limits
 
@@ -103,17 +118,23 @@ Every function in `src/` declares what it returns, CI lints the code and measure
 │   ├── analysis.py            transcription checks, P&L, volume and price bridge, trends
 │   ├── business_case.py       three-year case, break-even uplift, sensitivity
 │   ├── experiment.py          sample sizes, simulated test, decision rule and its error rates
+│   ├── robustness.py          every driver wrong at once, the bar the test must see, the horizon
 │   ├── build_workbook.py      the Excel model and its reconciliation sheet
 │   ├── build_memo.py          the memo and its figures
+│   ├── build_brief.py         the one-page brief, from the memo's figures
 │   ├── build_web.py           inputs and JavaScript test vectors for the interactive model
 │   └── run_all.py             the whole case
-├── deliverables/              the workbook
-├── report/                    the memo, its HTML page and figures
+├── deliverables/              the workbook and the one-page brief (HTML and PDF)
+├── report/                    the memo, its HTML page, figures and robustness tables
 ├── web/                       the interactive model: one page, model.js, inputs.json
 ├── docs/
+│   ├── methodology.md         every formula, in pipeline order
+│   ├── playbook.md            how a team would run the test and decide
 │   ├── assumptions.md         every assumption, its value and why
 │   ├── decisions.md           each choice of method and the alternative it replaced
 │   └── data-dictionary.md     every column, tag, category and metric, kept complete by a test
+├── templates/                 data request, pre-registration, readout and decision record
+├── tools/render_brief.py      renders the brief to a one-page PDF (needs Playwright; not run in CI)
 └── tests/
 ```
 

@@ -79,3 +79,7 @@ PRIORS = {
 # While the test runs: outreach to the treatment half and one account executive for the window.
 TEST_STAFF = 1
 VOI_RUNS = 300            # simulated tests per uplift scenario
+
+# ---- Robustness: every driver wrong at once ------------------------------------------------------
+# Draws from the SENSITIVITY ranges, triangular around the base value, independent of each other.
+ROBUSTNESS = {"draws": 2000, "seed": 2026}

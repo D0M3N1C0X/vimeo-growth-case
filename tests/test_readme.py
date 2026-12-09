@@ -1,4 +1,6 @@
 """The figures quoted in the README are the ones the pipeline produces."""
+import pandas as pd
+
 import build_memo as M
 import build_workbook
 import config as C
@@ -24,4 +26,12 @@ def test_readme_is_current(a, bc, ex, tmp_path):
         f"of the {ch['available']:,.0f} eligible accounts",
         f"**{len(build_workbook.build(a, bc, ex, tmp_path / 'w.xlsx').checks)} values**",
     ]
+    assert not [w for w in want if w not in README]
+
+
+def test_readme_robustness_figures_are_current():
+    joint = pd.read_csv(C.REPORT / "robustness_joint.csv").iloc[0]
+    bar = pd.read_csv(C.REPORT / "robustness_bar.csv").iloc[0]
+    want = [f"{int(joint['draws']):,} times", f"pays in **{M.pct(joint['p_npv_positive'])} of draws**",
+            f"break-even in **{M.pct(bar['share_180_day_test_feasible'])}**"]
     assert not [w for w in want if w not in README]
