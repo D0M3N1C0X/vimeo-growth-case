@@ -2,6 +2,15 @@
 
 What changed in the case and why, newest first. Figures quoted are the ones the pipeline produced at the time.
 
+## December 2026: the model in the portfolio's design, English and Italian
+
+- **The interactive model** (`web/`, published at `/model/`) now uses the design shared by the portfolio's other
+  tools (light and dark, 44px targets, the same cards, tables and language switch) and speaks English and Italian:
+  labels, hints, the verdict, the test designs and the three-year table, numbers written the Italian way. The
+  page's code moved to `web/app.js`; the formulas in `web/model.js` are unchanged and still checked against Python.
+- `tests/js/check_i18n.mjs`, run by the tests: both languages carry every text with the same placeholders, every
+  slider has a label, and each test design in `model.js` has one.
+
 ## December 2026: depth for professionals
 
 - **Robustness** (`src/robustness.py`, memo section 6): the six drivers other than the uplift drawn together 2,000
