@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png">
-  <img alt="Where Vimeo's next dollar comes from: an Enterprise account pays about 120 times a Self-Serve one; the bet breaks even at 0.68% upgrades a year; $2.2M net present value at the 1% plan." src="site-assets/cover-light.png">
+  <img alt="Where Vimeo's next dollar comes from: an Enterprise account pays about 120 times a Self-Serve one; the bet breaks even at 0.68% upgrades a year; $2.2M net present value if the test finds the 1% the plan assumes." src="site-assets/cover-light.png">
 </picture>
 
 <p align="center">
@@ -35,7 +35,7 @@ most promising one, and the **experiment** that would decide it before anyone is
 | | |
 |---|---|
 | **Self-Serve runs on price.** Subscribers fell 21% from 2021 to 2024 while ARPU rose 9%; in 2025 subscribers are down 11% a year in every quarter and ARPU growth has reached +13%. | **Enterprise carried the growth, and it is slowing.** Revenue went from $23.2M to $83.2M in three years, but bookings fell 2% in Q3 2025. |
-| **The lever is between the two.** An Enterprise account pays about 120 times a Self-Serve one, and Vimeo's filings say Enterprise is often an upgrade from Self-Serve. | **The bet pays above 0.68% upgrades a year** per eligible account: $2.2M net present value at the 1% plan. A 180-day one-sided test on 20,982 of the 22,558 eligible accounts can tell. |
+| **The lever is between the two.** An Enterprise account pays about 120 times a Self-Serve one, and Vimeo's filings say Enterprise is often an upgrade from Self-Serve. | **The bet pays above 0.68% upgrades a year** per eligible account. The plan's 1% is a judgement, the unknown the test measures: at 1%, $2.2M net present value. A 180-day one-sided test on 20,982 of the 22,558 eligible accounts can tell. |
 
 <img alt="Volume and price" src="report/figures/02_bridge.svg" width="100%">
 
