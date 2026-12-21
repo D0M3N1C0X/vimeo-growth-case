@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site-assets/cover-dark.png">
-  <img alt="Where Vimeo's next dollar comes from: an Enterprise account pays about 120 times a Self-Serve one; the bet breaks even at 0.68% upgrades a year; $2.2M net present value if the test finds the 1% the plan assumes." src="site-assets/cover-light.png">
-</picture>
+<a href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/"><img src="site-assets/cover.svg" alt="Where Vimeo’s next dollar comes from. An Enterprise account pays about 120 times a Self-Serve one." width="100%"></a>
 
 <p align="center">
   <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/"><b>Try the interactive model</b></a> ·
