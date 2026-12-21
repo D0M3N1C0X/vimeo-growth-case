@@ -17,6 +17,10 @@
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-6e6e73">
 </p>
 
+<!-- portfolio-status:start · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->
+> **Status: public-data study.** The inputs are SEC filings and the workbook matches Python. The business case rests on labelled assumptions that no Vimeo data has tested. Last checked: 21 December 2026.
+<!-- portfolio-status:end -->
+
 ## Why this matters
 
 When a company changes hands, the first question is where the next dollar of revenue will come from, and the honest

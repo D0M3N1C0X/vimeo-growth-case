@@ -2,6 +2,13 @@
 
 What changed in the case and why, newest first. Figures quoted are the ones the pipeline produced at the time.
 
+## [1.1.0] - 2026-12-21
+
+Gathers the two December sections below.
+
+- **For contributors and first-time readers**: a status line in the README that says how far the project has been
+  tested, [CONTRIBUTING.md](CONTRIBUTING.md), issue forms and a pull request template.
+
 ## December 2026: the model in the portfolio's design, English and Italian
 
 - **The interactive model** (`web/`, published at `/model/`) now uses the design shared by the portfolio's other
