@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="design/strumenti.css">
 <style>
   .layout { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 20px; align-items: start; }
-  @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .layout { grid-template-columns: minmax(0, 1fr); } }
   .controls { position: sticky; top: 16px; }
   @media (max-width: 880px) { .controls { position: static; } }
   fieldset { border: 0; margin: 0 0 8px; padding: 0; }
@@ -56,7 +56,7 @@
   </header>
 
   <div class="layout">
-    <form class="s-card controls" id="controls" onsubmit="return false">
+    <form class="s-card controls" id="controls">
       <div id="sliders"></div>
       <div class="s-actions" style="margin-top:4px">
         <button type="button" class="s-btn is-primary is-small" id="copy" data-i18n="copy">Copy link to this scenario</button>
