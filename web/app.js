@@ -155,6 +155,7 @@ render();
 i18n.onChange(() => { buildControls(); render(); });
 let resizeTimer;
 addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
+document.getElementById("controls").addEventListener("submit", (event) => event.preventDefault());
 $("reset").addEventListener("click", () => {
   state = { ...defaults };
   for (const k of Object.keys(KIND)) $(k).value = state[k];
