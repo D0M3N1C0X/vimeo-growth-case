@@ -6,8 +6,8 @@ What changed in the case and why, newest first. Figures quoted are the ones the 
 
 Gathers the two December sections below.
 
-- **The model on a phone**: the page was 15 pixels wider than a 390-pixel screen, and its security policy blocked an
-  inline handler. Both are fixed.
+- **On a phone**: the memo and the model were wider than the screen; now only the tables and charts scroll. The model's
+  security policy also blocked an inline handler, now moved to `web/app.js`.
 - **For contributors and first-time readers**: a status line in the README that says how far the project has been
   tested, [CONTRIBUTING.md](CONTRIBUTING.md), issue forms and a pull request template.
 
