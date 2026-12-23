@@ -7,7 +7,7 @@
 
 **Try it:** [the interactive model](https://d0m3n1c0x.github.io/vimeo-growth-case/model/) recomputes the case and the test as you move each assumption.
 
-> The question: Self-Serve has lost subscribers every quarter for three years while price held revenue up. Where does growth come from next, and how would we know before spending on it?
+> The question: Self-Serve has lost subscribers every year since 2021 while price held revenue up. Where does growth come from next, and how would we know before spending on it?
 
 ## The answer
 
@@ -119,7 +119,7 @@ A test costs money and half a year, so it is not free insurance. Put a belief on
 | **Value of running the test** | **+$0.57M** | **−$0.12M** |
 | Best option | Test first | Launch now |
 
-**The answer depends on the belief, and that is the point.** If the average expectation sits below break-even (sceptical prior, mean 0.65%), launching blind loses $0.25M in expectation and the test is worth $0.57M. If it sits well above (optimistic, mean 0.93%), the test costs more than it saves and launching is better by $0.12M. The test also has a price in errors: at 0.4% a year, below break-even, it still says *Scale* in 14% of runs.
+**The answer depends on the belief, and that is the point.** If the average expectation sits below break-even (sceptical prior, mean 0.65%), launching blind loses $0.25M in expectation and the test is worth $0.57M. If it sits well above (optimistic, mean 0.93%), the test costs more than it saves and launching is better by $0.12M. The test also has a price in errors: at 0.4% a year, below break-even, it still says *Scale* in 14% of runs. At plan these 300 tests say *Scale* 82% of the time, where the 200 of section 4 said 78%: one rate, read twice with simulation noise.
 
 ## 6. How much the case depends on its assumptions
 

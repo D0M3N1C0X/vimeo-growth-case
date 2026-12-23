@@ -124,7 +124,7 @@ def write(a, bc, ex, oc, rb: dict | None = None) -> dict:
     add("")
     add("**Try it:** [the interactive model](https://d0m3n1c0x.github.io/vimeo-growth-case/model/) recomputes the case and the test as you move each assumption.")
     add("")
-    add("> The question: Self-Serve has lost subscribers every quarter for three years while price held revenue up. "
+    add("> The question: Self-Serve has lost subscribers every year since 2021 while price held revenue up. "
         "Where does growth come from next, and how would we know before spending on it?")
     add("")
 
@@ -276,7 +276,9 @@ def write(a, bc, ex, oc, rb: dict | None = None) -> dict:
         f"expectation and the test is worth {usd_m(sc['value_of_test'] / 1e6, 2)}. If it sits well above "
         f"(optimistic, mean {pct(op['prior_mean'], 2)}), the test costs more than it saves and launching is better by "
         f"{usd_m(-op['value_of_test'] / 1e6, 2)}. The test also has a price in errors: at "
-        f"{pct(t.iloc[1].uplift, 1)} a year, below break-even, it still says *Scale* in {pct(t.iloc[1].p_scale)} of runs.")
+        f"{pct(t.iloc[1].uplift, 1)} a year, below break-even, it still says *Scale* in {pct(t.iloc[1].p_scale)} of runs. "
+        f"At plan these 300 tests say *Scale* {pct(t.iloc[3].p_scale)} of the time, where the 200 of section 4 said "
+        f"{pct(f['oc'].reset_index(drop=True).loc[2].get('Scale', 0))}: one rate, read twice with simulation noise.")
     add("")
     add("## 6. How much the case depends on its assumptions")
     add("")
