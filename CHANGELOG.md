@@ -2,6 +2,12 @@
 
 What changed in the case and why, newest first. Figures quoted are the ones the pipeline produced at the time.
 
+## [Unreleased]
+
+- **The memo's opening question** said Self-Serve had lost subscribers "every quarter for three years". The filings used here
+  give year-end counts to 2024 and quarters from 2024 on, so it now says every year since 2021, which they show.
+- Section 5 says why the test scales a bet at plan 82% of the time there and 78% in section 4: two sets of simulated tests.
+
 ## [1.1.0] - 2026-12-21
 
 Gathers the two December sections below.
