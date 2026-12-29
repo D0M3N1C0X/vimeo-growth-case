@@ -97,9 +97,10 @@ def write_inputs() -> None:
 
 
 def tidy(x):  # noqa: ANN001, ANN201
-    """Twelve significant figures: the last digits of a logarithm differ between machines."""
+    """Ten significant figures and twelve decimals: the last digits of a logarithm differ between machines, and a
+    probability of almost zero, left by a subtraction, is made of nothing but those digits."""
     if isinstance(x, float):
-        return float(f"{x:.12g}")
+        return round(float(f"{x:.10g}"), 12) + 0.0
     if isinstance(x, dict):
         return {k: tidy(v) for k, v in x.items()}
     return [tidy(v) for v in x] if isinstance(x, list | tuple) else x
