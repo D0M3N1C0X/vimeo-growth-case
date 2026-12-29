@@ -1,7 +1,8 @@
 <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/"><img src="site-assets/cover.svg" alt="Where Vimeo’s next dollar comes from. An Enterprise account pays about 120 times a Self-Serve one." width="100%"></a>
 
 <p align="center">
-  <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/"><b>Try the interactive model</b></a> ·
+  <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/tool/"><b>Use it on your own service</b></a> ·
+  <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/">Vimeo model</a> ·
   <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/">Read the memo</a> ·
   <a href="https://github.com/D0M3N1C0X/vimeo-growth-case/raw/main/deliverables/vimeo_upgrade_case.xlsx">Excel model</a> ·
   <a href="deliverables/brief.pdf">One-page brief (PDF)</a>
@@ -40,6 +41,24 @@ most promising one, and the **experiment** that would decide it before anyone is
 
 <img alt="Volume and price" src="report/figures/02_bridge.svg" width="100%">
 
+## Use it on your own service
+
+The same method, for anything people subscribe to: software, media, an app, a gym. Bring an Excel or CSV file with
+subscribers and revenue per plan, or type three numbers, and the page answers in order:
+
+1. **What moved revenue**, subscribers or price, plan by plan.
+2. **What moving people to a higher plan is worth**, how many upgrades pay for it, and which assumption matters most.
+3. **How many subscribers and days a test needs**, and how often its rule would be wrong.
+4. **What the finished test says**: scale, improve, stop or do not scale.
+
+It ends with the case, the test plan and the decision record in Word and a workbook with live formulas in Excel. English
+and Italian, on a computer or a phone, and the numbers never leave the browser. Two examples are ready to open: Vimeo's
+filings, which give the memo's results back, and an invented app that sells upgrades inside the product.
+
+<p align="center"><a href="https://d0m3n1c0x.github.io/vimeo-growth-case/tool/"><img alt="The upgrade case tool with Vimeo's numbers: value over three years, break-even, value against the real uplift and the assumptions that matter most." src="site-assets/upgrade-case.webp" width="100%"></a></p>
+
+[How it is calculated, and what it does not do](docs/tool.md). It has not been tried on a real company's file yet.
+
 ## Move the assumptions yourself
 
 The interactive model puts the business case in the browser: move the upgrade uplift, the size of the first
@@ -61,6 +80,9 @@ change, with the sample sizes the test designs would need. Its JavaScript is che
 
 ## Built to be checked
 
+- **The tool gives the memo back.** With Vimeo's numbers it reproduces the value, the break-even, the draws and the test
+  design. Its JavaScript matches Python on 4,042 figures across 42 services, and LibreOffice recalculates every formula
+  of the workbooks it writes.
 - **Every figure is traced.** Financials come from the SEC's XBRL facts; subscriber metrics are transcribed
   from each filing's MD&A, with accession numbers in [data/](data/).
 - **The transcription is checked.** Categories add up to reported revenue to the dollar in all 10 periods,
@@ -83,7 +105,8 @@ change, with the sample sizes the test designs would need. Its JavaScript is che
 - **[Playbook](docs/playbook.md)**: from this memo to a decision in about seven months: who does what, which
   assumption each measurement replaces, how to run the test and what usually goes wrong.
 - **[Templates](templates/)**: the data request, the pre-registration signed before assignment, and the readout
-  and decision record. They fit any subscription business with a self-serve and a sales-led tier.
+  and decision record. They fit any subscription business with a self-serve and a sales-led tier; the
+  [tool](https://d0m3n1c0x.github.io/vimeo-growth-case/tool/) writes the test plan and the decision record already filled in.
 - **[One-page brief](deliverables/brief.pdf)**: the decision for the meeting, built from the memo's own figures.
 - **[Changelog](CHANGELOG.md)** and **[security policy](SECURITY.md)**.
 
@@ -101,7 +124,7 @@ change, with the sample sizes the test designs would need. Its JavaScript is che
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python src/run_all.py          # about ten seconds
+python src/run_all.py          # about half a minute
 pip install -r requirements-dev.txt && pytest
 ruff check .                   # the lint CI runs; rules in pyproject.toml
 ```
@@ -119,17 +142,23 @@ Every function in `src/` declares what it returns, CI lints the code and measure
 │   ├── analysis.py            transcription checks, P&L, volume and price bridge, trends
 │   ├── business_case.py       three-year case, break-even uplift, sensitivity
 │   ├── experiment.py          sample sizes, simulated test, decision rule and its error rates
+│   ├── service.py             the same method for any subscription service: the tool's reference
 │   ├── robustness.py          every driver wrong at once, the bar the test must see, the horizon
 │   ├── build_workbook.py      the Excel model and its reconciliation sheet
 │   ├── build_memo.py          the memo and its figures
 │   ├── build_brief.py         the one-page brief, from the memo's figures
 │   ├── build_web.py           inputs and JavaScript test vectors for the interactive model
+│   ├── build_tool.py          the tool's examples, template and JavaScript test vectors
 │   └── run_all.py             the whole case
 ├── deliverables/              the workbook and the one-page brief (HTML and PDF)
 ├── report/                    the memo, its HTML page, figures and robustness tables
-├── web/                       the interactive model: one page, model.js, inputs.json
+├── web/
+│   ├── tool/                  the tool for any subscription service (published at /tool/)
+│   ├── model/                 the interactive model of the Vimeo case (published at /model/)
+│   └── design/                modules shared by the portfolio's tools; the originals are in the site's repository
 ├── docs/
 │   ├── methodology.md         every formula, in pipeline order
+│   ├── tool.md                what the tool takes, gives and leaves out
 │   ├── playbook.md            how a team would run the test and decide
 │   ├── assumptions.md         every assumption, its value and why
 │   ├── decisions.md           each choice of method and the alternative it replaced
@@ -149,7 +178,7 @@ Every function in `src/` declares what it returns, CI lints the code and measure
   <img alt="Map of the portfolio with vimeo-growth-case highlighted: takes from excel-twin; gives to nothing, it is where the chain ends." src="https://d0m3n1c0x.github.io/map/img/vimeo-growth-case-light.svg" width="100%">
 </picture></a>
 
-**On its own:** Outside-in business analysis of Vimeo from SEC filings: revenue drivers, a business case and the A/B test that would decide it.
+**On its own:** Outside-in business analysis of Vimeo from SEC filings: revenue drivers, a business case and the A/B test that would decide it. A tool applies the same method to any subscription service.
 **In the system:** The same method outside HR: a live Excel model reconciled with Python through excel-twin.
 
 | | |

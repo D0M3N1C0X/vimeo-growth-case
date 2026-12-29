@@ -1,12 +1,12 @@
-// The interactive model: sliders for the assumptions, web/model.js for the arithmetic (checked against Python in CI).
-import { createI18n } from "./design/i18n.js";
+// The interactive model: sliders for the assumptions, web/model/model.js for the arithmetic (checked against Python in CI).
+import { createI18n } from "../design/i18n.js";
 import { model, breakeven, designs } from "./model.js";
 
 const T = {
   en: {
     brand: "Vimeo growth case", eyebrow: "Interactive model · from Vimeo's Q3 2025 10-Q",
     title: "Move the assumptions, watch the decision",
-    lead: "The business case for routing Self-Serve teams that look like Enterprise buyers to sales. Every slider is an assumption; the <a href=\"../\">memo</a> explains each one.",
+    lead: "The business case for routing Self-Serve teams that look like Enterprise buyers to sales. Every slider is an assumption; the <a href=\"../\">memo</a> explains each one. Your own service? <a href=\"../tool/\">Use the tool</a>.",
     copy: "Copy link to this scenario", reset: "Reset to the memo", linkCopied: "Link copied.", linkManual: "Copy the address bar to share this scenario.",
     g_bet: "The bet", g_costs: "Costs", g_test: "The test",
     eligible_share: "Eligible share of Self-Serve", h_eligible_share: "Accounts with team-level signals",
@@ -34,7 +34,7 @@ const T = {
   it: {
     brand: "Caso di crescita Vimeo", eyebrow: "Modello interattivo · dal 10-Q di Vimeo del terzo trimestre 2025",
     title: "Muovi le ipotesi, guarda la decisione",
-    lead: "Il business case per passare alle vendite i team Self-Serve che somigliano a clienti Enterprise. Ogni cursore è un'ipotesi; il <a href=\"../\">memo</a> (in inglese) le spiega una per una.",
+    lead: "Il business case per passare alle vendite i team Self-Serve che somigliano a clienti Enterprise. Ogni cursore è un'ipotesi; il <a href=\"../\">memo</a> (in inglese) le spiega una per una. Hai un servizio tuo? <a href=\"../tool/\">Usa lo strumento</a>.",
     copy: "Copia il link a questo scenario", reset: "Torna al memo", linkCopied: "Link copiato.", linkManual: "Copia l'indirizzo della pagina per condividere lo scenario.",
     g_bet: "La scommessa", g_costs: "Costi", g_test: "Il test",
     eligible_share: "Quota idonea di Self-Serve", h_eligible_share: "Account con segnali da team",

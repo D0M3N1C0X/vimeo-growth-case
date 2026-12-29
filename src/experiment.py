@@ -87,7 +87,8 @@ def simulate(true_uplift: float | None = None, seed: int = C.TEST["seed"]) -> di
     return {"design": design, "true_uplift": true_uplift, "breakeven_uplift": be, **readout(counts, window, be)}
 
 
-def readout(counts: dict, window: int, breakeven_yearly: float) -> dict:
+def readout(counts: dict, window: int, breakeven_yearly: float, test: dict | None = None) -> dict:
+    test = C.TEST if test is None else test
     nc, uc, cc = counts["control"]
     nt, ut, ct = counts["treatment"]
     # sample ratio mismatch: is the 50/50 split plausible?
@@ -99,13 +100,13 @@ def readout(counts: dict, window: int, breakeven_yearly: float) -> dict:
     se = math.sqrt(rc * (1 - rc) / nc + rt * (1 - rt) / nt)
     z = diff / se
     p_one = 1 - Z.cdf(z)
-    lower = diff - Z.inv_cdf(1 - C.TEST["alpha"]) * se       # one-sided 95% lower bound
+    lower = diff - Z.inv_cdf(1 - test["alpha"]) * se       # one-sided 95% lower bound
     be_window = per_window(breakeven_yearly, window)
     # guardrail: Self-Serve cancellations must not rise by more than the margin (non-inferiority)
     kc, kt = cc / nc, ct / nt
     gse = math.sqrt(kc * (1 - kc) / nc + kt * (1 - kt) / nt)
-    g_upper = (kt - kc) + Z.inv_cdf(1 - C.TEST["alpha"]) * gse
-    guard_ok = g_upper < C.TEST["guardrail_margin"] * window / 90
+    g_upper = (kt - kc) + Z.inv_cdf(1 - test["alpha"]) * gse
+    guard_ok = g_upper < test["guardrail_margin"] * window / 90
     # order matters: a broken split invalidates everything; without an uplift there is nothing to protect
     if srm_p < 0.001:
         decision = "Stop: the split is broken, fix assignment and rerun"

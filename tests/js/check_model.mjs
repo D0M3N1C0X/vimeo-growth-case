@@ -1,6 +1,6 @@
-// Recomputes every Python vector with web/model.js. Exit code 1 on any difference.
+// Recomputes every Python vector with web/model/model.js. Exit code 1 on any difference.
 import { readFileSync } from "node:fs";
-import { model, breakeven, designs } from "../../web/model.js";
+import { model, breakeven, designs } from "../../web/model/model.js";
 
 const { base, cases } = JSON.parse(readFileSync(new URL("../fixtures/js_vectors.json", import.meta.url)));
 const close = (a, b, rel = 1e-9) => Math.abs(a - b) <= rel * Math.max(1, Math.abs(b));

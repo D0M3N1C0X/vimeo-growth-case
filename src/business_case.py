@@ -31,13 +31,17 @@ def model(bet: dict | None = None, base: dict | None = None) -> dict:
     upgrades = eligible * b["uplift"]                       # per year, a new cohort each year
     acv = base["enterprise_arpu"] * b["entry_acv_share"]
     lost = base["self_serve_arpu"] if b["cannibalised_self_serve"] else 0.0
-    aes = math.ceil(eligible * b["planned_uplift"] / b["upgrades_per_ae"] - 1e-9)   # hired to plan
+    # hired to plan; a service that sells its higher plan in the product alone sets sales_team to False
+    aes = math.ceil(eligible * b["planned_uplift"] / b["upgrades_per_ae"] - 1e-9) if b.get("sales_team", True) else 0
     rows = []
     for t in range(1, b["years"] + 1):
         # cohort c (1..t) pays half in its first year (mid-year upgrades), then retention each year after
         weight = sum(0.5 if c == t else b["retention"] ** (t - c) for c in range(1, t + 1))
         enterprise = upgrades * acv * weight
-        cannibalised = upgrades * lost * sum(0.5 if c == t else 1.0 for c in range(1, t + 1))
+        # base_retention: upgraded accounts that would still be paying the old plan, year on year. 1 unless given:
+        # the memo counts the old plan as lost for good (decision D5)
+        cannibalised = upgrades * lost * sum(0.5 if c == t else b.get("base_retention", 1.0) ** (t - c)
+                                             for c in range(1, t + 1))
         net_revenue = enterprise - cannibalised
         gross_profit = net_revenue * b["gross_margin"]
         sales_cost = aes * b["ae_cost"]

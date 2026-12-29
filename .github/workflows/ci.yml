@@ -51,8 +51,31 @@ jobs:
         if: matrix.python-version == '3.12'
         run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
 
-      - name: The interactive model's JavaScript reproduces Python
-        run: node tests/js/check_model.mjs
+      - name: The pages' JavaScript reproduces Python
+        run: for f in tests/js/*.mjs; do node "$f" || exit 1; done
+
+      - name: The shared modules are the originals
+        run: cd web && sha256sum --check --quiet ../tests/shared.sha256
+
+  browser:
+    # The tool in a real browser: both examples, a company's own file, documents, accessibility.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
 
   workbook:
     # The full model, recalculated by a real spreadsheet engine and checked against pandas.
@@ -69,13 +92,16 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends libreoffice-calc
-          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
 
       - name: Recalculate the workbook
         run: python src/recalc_libreoffice.py deliverables/vimeo_upgrade_case.xlsx build/
 
       - name: Every formula reproduces the model
         run: python src/check_workbook.py build/vimeo_upgrade_case.xlsx
+
+      - name: Every formula of the tool's workbooks gives the page's figure
+        run: pytest -q -rs --strict-markers tests/test_tool_workbook.py
 
       - uses: actions/upload-artifact@v7
         with:
