@@ -46,7 +46,7 @@ export function model(bet, base) {
   const upgrades = eligible * bet.uplift;
   const acv = base.enterprise_arpu * bet.entry_acv_share;
   const lost = bet.cannibalised_self_serve ? base.self_serve_arpu : 0;
-  const aes = Math.ceil(eligible * bet.planned_uplift / bet.upgrades_per_ae - 1e-9);
+  const aes = bet.sales_team === false ? 0 : Math.ceil(eligible * bet.planned_uplift / bet.upgrades_per_ae - 1e-9);
   const years = [];
   let cumulative = 0;
   let npv = 0;
@@ -55,7 +55,7 @@ export function model(bet, base) {
     let paying = 0;
     for (let c = 1; c <= t; c++) {
       weight += c === t ? 0.5 : bet.retention ** (t - c);
-      paying += c === t ? 0.5 : 1.0;
+      paying += c === t ? 0.5 : (bet.base_retention ?? 1) ** (t - c);
     }
     const enterprise = upgrades * acv * weight;
     const cannibalised = upgrades * lost * paying;

@@ -1,7 +1,7 @@
 """
-Writes the inputs of the interactive model (web/inputs.json) and the vectors its JavaScript is
+Writes the inputs of the interactive model (web/model/inputs.json) and the vectors its JavaScript is
 tested against (tests/fixtures/js_vectors.json): random sets of assumptions, each computed here in
-Python. tests/js/check_model.mjs recomputes them with web/model.js and fails on any difference.
+Python. tests/js/check_model.mjs recomputes them with web/model/model.js and fails on any difference.
 """
 import json
 import random
@@ -11,7 +11,7 @@ import business_case
 import config as C
 import experiment
 
-WEB = C.ROOT / "web"
+WEB = C.ROOT / "web" / "model"
 VECTORS = C.ROOT / "tests" / "fixtures" / "js_vectors.json"
 SLIDERS = {   # key: (min, max, step) shown on the page
     "eligible_share": (0.005, 0.05, 0.0005), "uplift": (0.0, 0.03, 0.0005), "planned_uplift": (0.002, 0.03, 0.0005),
@@ -58,7 +58,7 @@ def write_vectors(n: int = 40, seed: int = 7) -> int:
 
 def main() -> None:
     write_inputs()
-    print(f"web -> web/inputs.json; {write_vectors()} test vectors -> tests/fixtures/js_vectors.json")
+    print(f"web -> web/model/inputs.json; {write_vectors()} test vectors -> tests/fixtures/js_vectors.json")
 
 
 if __name__ == "__main__":

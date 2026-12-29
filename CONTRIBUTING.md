@@ -22,7 +22,9 @@ pip install -r requirements-dev.txt
 python src/run_all.py           # rebuild every output from the source files
 python src/deterministic.py --check deliverables/vimeo_upgrade_case.xlsx
 pytest -q                       # the test suite
-node tests/js/check_model.mjs
+for f in tests/js/*.mjs; do node "$f"; done             # the pages' JavaScript against Python
+(cd web && sha256sum --check --quiet ../tests/shared.sha256)   # web/design/ holds copies: change the originals
+npm ci && npx playwright install chromium && npm run test:e2e  # the tool in a real browser
 ruff check .                    # style
 ```
 

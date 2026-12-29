@@ -4,6 +4,15 @@ What changed in the case and why, newest first. Figures quoted are the ones the 
 
 ## [Unreleased]
 
+- **A tool for any subscription service** (`web/tool/`, published at `/tool/`): a company brings its subscribers and revenue
+  per plan, or types three figures, and gets the memo's method on its own numbers: volume and price, three levers on one
+  scale, the value of an upgrade programme, its break-even, the test that settles it and the reading of its result. Word
+  documents, an Excel model with live formulas, a password-protected working file. English and Italian. See
+  [docs/tool.md](docs/tool.md).
+- `src/service.py` is its reference and gives the memo's figures back with Vimeo's numbers. Two options are new in
+  `src/business_case.py`, and neither moves a published figure: a plan sold without a sales team, and a yearly retention
+  for the old plan given up.
+- The interactive model moved from `web/` to `web/model/`; its address and its old links are unchanged.
 - **The memo's opening question** said Self-Serve had lost subscribers "every quarter for three years". The filings used here
   give year-end counts to 2024 and quarters from 2024 on, so it now says every year since 2021, which they show.
 - Section 5 says why the test scales a bet at plan 82% of the time there and 78% in section 4: two sets of simulated tests.

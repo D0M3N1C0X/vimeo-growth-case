@@ -122,7 +122,7 @@ def write(a, bc, ex, oc, rb: dict | None = None) -> dict:
         "cash, and completed the deal on 24 November 2025; Vimeo then left Nasdaq, so the Q3 2025 10-Q is its last "
         "quarterly report. This memo reads the business as it stood at the handover and uses nothing published after it.")
     add("")
-    add("**Try it:** [the interactive model](https://d0m3n1c0x.github.io/vimeo-growth-case/model/) recomputes the case and the test as you move each assumption.")
+    add("**Try it:** [the interactive model](https://d0m3n1c0x.github.io/vimeo-growth-case/model/) recomputes the case and the test as you move each assumption, and [the tool](https://d0m3n1c0x.github.io/vimeo-growth-case/tool/) does the same for any subscription service.")
     add("")
     add("> The question: Self-Serve has lost subscribers every year since 2021 while price held revenue up. "
         "Where does growth come from next, and how would we know before spending on it?")

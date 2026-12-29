@@ -7,3 +7,5 @@ build/
 .claude/
 .DS_Store
 *.tmp
+node_modules/
+test-results/

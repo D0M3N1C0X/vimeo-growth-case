@@ -33,8 +33,7 @@ jobs:
           cp report/index.html site/index.html
           cp -r report/figures site/figures
           cp deliverables/vimeo_upgrade_case.xlsx deliverables/brief.pdf site/
-          mkdir -p site/model
-          cp -R web/index.html web/app.js web/model.js web/inputs.json web/design site/model/
+          cp -R web/design web/model web/tool site/
 
       - name: Add the link preview
         run: |

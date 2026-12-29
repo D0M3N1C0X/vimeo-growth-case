@@ -1,0 +1,219 @@
+{
+ "defaults": {
+  "bet": {
+   "eligible_share": 0.02,
+   "uplift": 0.01,
+   "entry_acv_share": 0.5,
+   "retention": 0.9,
+   "cannibalised_self_serve": true,
+   "ae_cost": 180000,
+   "upgrades_per_ae": 40,
+   "planned_uplift": 0.01,
+   "outreach_cost": 30,
+   "gross_margin": 0.78,
+   "build_cost": 400000,
+   "years": 3,
+   "discount_rate": 0.1,
+   "sales_team": true,
+   "base_retention": 1.0
+  },
+  "ranges": {
+   "eligible_share": [
+    0.01,
+    0.04
+   ],
+   "uplift": [
+    0.004,
+    0.02
+   ],
+   "entry_acv_share": [
+    0.3,
+    0.7
+   ],
+   "retention": [
+    0.75,
+    1.05
+   ],
+   "upgrades_per_ae": [
+    20,
+    60
+   ],
+   "outreach_cost": [
+    15,
+    60
+   ],
+   "gross_margin": [
+    0.7,
+    0.82
+   ]
+  },
+  "test": {
+   "alpha": 0.05,
+   "power": 0.8,
+   "baseline_upgrade_rate": 0.004,
+   "guardrail_churn": 0.03,
+   "guardrail_margin": 0.005,
+   "one_sided": true
+  },
+  "lever": {
+   "price_rise": 0.05,
+   "price_loss": 0.02,
+   "points_kept": 0.01
+  }
+ },
+ "vimeo": {
+  "bet": {
+   "eligible_share": 0.02,
+   "uplift": 0.01,
+   "entry_acv_share": 0.5,
+   "retention": 0.9,
+   "cannibalised_self_serve": true,
+   "ae_cost": 180000,
+   "upgrades_per_ae": 40,
+   "planned_uplift": 0.01,
+   "outreach_cost": 30,
+   "gross_margin": 0.78,
+   "build_cost": 400000,
+   "years": 3,
+   "discount_rate": 0.1,
+   "sales_team": true,
+   "base_retention": 1.0
+  },
+  "ranges": {
+   "eligible_share": [
+    0.01,
+    0.04
+   ],
+   "uplift": [
+    0.004,
+    0.02
+   ],
+   "entry_acv_share": [
+    0.3,
+    0.7
+   ],
+   "retention": [
+    0.75,
+    1.05
+   ],
+   "upgrades_per_ae": [
+    20,
+    60
+   ],
+   "outreach_cost": [
+    15,
+    60
+   ],
+   "gross_margin": [
+    0.7,
+    0.82
+   ]
+  },
+  "test": {
+   "alpha": 0.05,
+   "power": 0.8,
+   "baseline_upgrade_rate": 0.004,
+   "guardrail_churn": 0.03,
+   "guardrail_margin": 0.005,
+   "one_sided": true
+  },
+  "lever": {
+   "price_rise": 0.05,
+   "price_loss": 0.02,
+   "points_kept": 0.01
+  },
+  "base": {
+   "self_serve_subscribers": 1127900.0,
+   "self_serve_arpu": 204.0,
+   "enterprise_arpu": 24567.0
+  },
+  "window": 180,
+  "counts": {
+   "control": [
+    11204,
+    91,
+    662
+   ],
+   "treatment": [
+    11354,
+    133,
+    646
+   ]
+  }
+ },
+ "app": {
+  "bet": {
+   "eligible_share": 0.25,
+   "uplift": 0.04,
+   "entry_acv_share": 0.95,
+   "retention": 0.72,
+   "cannibalised_self_serve": true,
+   "ae_cost": 0,
+   "upgrades_per_ae": 40,
+   "planned_uplift": 0.04,
+   "outreach_cost": 0.6,
+   "gross_margin": 0.68,
+   "build_cost": 60000,
+   "years": 3,
+   "discount_rate": 0.1,
+   "base_retention": 0.66,
+   "sales_team": false
+  },
+  "ranges": {
+   "eligible_share": [
+    0.15,
+    0.35
+   ],
+   "uplift": [
+    0.015,
+    0.06
+   ],
+   "entry_acv_share": [
+    0.8,
+    1.0
+   ],
+   "retention": [
+    0.6,
+    0.82
+   ],
+   "upgrades_per_ae": [
+    20,
+    60
+   ],
+   "outreach_cost": [
+    0.3,
+    1.2
+   ],
+   "gross_margin": [
+    0.6,
+    0.74
+   ]
+  },
+  "test": {
+   "alpha": 0.05,
+   "power": 0.8,
+   "baseline_upgrade_rate": 0.012,
+   "guardrail_churn": 0.11,
+   "guardrail_margin": 0.01,
+   "one_sided": true
+  },
+  "lever": {
+   "price_rise": 0.05,
+   "price_loss": 0.03,
+   "points_kept": 0.01
+  },
+  "window": 90,
+  "counts": {
+   "control": [
+    25310,
+    305,
+    2803
+   ],
+   "treatment": [
+    25361,
+    589,
+    2832
+   ]
+  }
+ }
+}
